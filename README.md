@@ -59,7 +59,7 @@ When `ollama.service` binds only to `127.0.0.1`, Ollama's DNS-rebinding check re
    ```
    Make sure `LLM_MODEL` matches one of the models shown by `ollama list` on your Ollama machine.
 
-## 3. Module 1 Progressive Scripts (Learn by Implementation)
+## 3. Module 1 Scripts
 
 Run these in order inside your activated `.venv` (`source .venv/bin/activate`):
 
