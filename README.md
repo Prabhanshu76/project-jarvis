@@ -68,3 +68,14 @@ Run these in order inside your activated `.venv` (`source .venv/bin/activate`):
 3. `python module1/03_streaming.py` — Compares `stream=False` vs `stream=True` (`TTFT`, `tok/s`) and inspects `delta.reasoning` vs `delta.content` when `reasoning_effort="low"`.
 4. `python module1/04_temperature.py` — Tests determinism (`temperature=0.0`) vs creativity (`0.7`, `1.5`) and shows why agents use low temperature for structured JSON.
 5. `python module1/05_context_and_quant.py` — Queries `/api/show` for `Q4_K_M` quantization & native context limits, tracks turn-by-turn token growth, and demonstrates silent context truncation at `num_ctx=64`.
+
+
+## 4. Module 2 Progressive Scripts (Tool Calling & Agents)
+
+Run these in order inside your activated `.venv` (`source .venv/bin/activate`):
+
+1. `python module2/01_first_tool_call.py` — Tool JSON schemas and inspecting `finish_reason="tool_calls"` + `message.tool_calls`.
+2. `python module2/02_tool_roundtrip.py` — Executing Python functions via a dispatch registry and returning `role="tool"` results linked by `tool_call_id`.
+3. `python module2/03_agent_loop.py` — Bounded ReAct agent loop chaining multi-step tools backed by SQLite (`notes.db`).
+4. `python module2/04_validation_and_errors.py` — Auto-generated Pydantic schemas, 4-guard safe tool execution, and self-healing error recovery.
+5. `python module2/05_tool_eval.py` — Automated 10-case eval suite benchmarking `qwen3.5:4b` vs `qwen3.5:2b` on tool accuracy, argument validation, and latency.
