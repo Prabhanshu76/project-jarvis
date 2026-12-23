@@ -79,3 +79,20 @@ Run these in order inside your activated `.venv` (`source .venv/bin/activate`):
 3. `python module2/03_agent_loop.py` — Bounded ReAct agent loop chaining multi-step tools backed by SQLite (`notes.db`).
 4. `python module2/04_validation_and_errors.py` — Auto-generated Pydantic schemas, 4-guard safe tool execution, and self-healing error recovery.
 5. `python module2/05_tool_eval.py` — Automated 10-case eval suite benchmarking `qwen3.5:4b` vs `qwen3.5:2b` on tool accuracy, argument validation, and latency.
+
+
+## 5. Module 3 Progressive Scripts (Personal Memory & Retrieval)
+
+One-time setup on your Ollama server (for Steps 3.4 and 3.5):
+
+```bash
+ollama pull nomic-embed-text
+```
+
+Run these in order inside your activated `.venv` (`source .venv/bin/activate`):
+
+1. `python module3/01_user_facts_memory.py` — Persistent profile facts in SQLite (`UPSERT`) injected dynamically into the `system` prompt.
+2. `python module3/02_context_compaction.py` — Rolling conversation summaries keeping `prompt_tokens` bounded across long chats.
+3. `python module3/03_fts5_search.py` — Fast zero-ML keyword search with SQLite FTS5 (Porter stemming + BM25 ranking).
+4. `python module3/04_embeddings_rag.py` — Semantic search using local embeddings (`nomic-embed-text`), cosine similarity, and RAG.
+5. `python module3/05_memory_agent.py` — Unified 3-tier Jarvis memory agent combining profile facts, rolling compaction, and Hybrid Search (FTS5 + embeddings fused via RRF).
