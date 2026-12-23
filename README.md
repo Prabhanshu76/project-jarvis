@@ -2,7 +2,7 @@
 
 Voice-first personal AI companion POC (starting with Module 1: Local LLMs & Streaming). Connects your client machine to local Ollama or privately over Tailscale Serve to a `systemd`-managed Ollama server (`ollama.service`).
 
-## 1. Server Setup (on `pop-os`)
+## 1. Server Setup :(on `pop-os`)
 
 When `ollama.service` binds only to `127.0.0.1`, Ollama's DNS-rebinding check rejects requests proxied by `tailscale serve` (because the `Host` header is `pop-os.<tailnet>.ts.net`) with HTTP `403 Forbidden`. Bind `ollama.service` to `0.0.0.0:11434`, block port `11434` on UFW so Wi-Fi/LAN stays closed, and expose it privately to your tailnet via Tailscale Serve:
 
